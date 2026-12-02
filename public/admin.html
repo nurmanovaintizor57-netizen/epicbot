@@ -1,0 +1,87 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Admin</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--card:#151a36;--line:#262d5a;--mu:#8b92c4;--vi:#7c5cff}
+*{box-sizing:border-box;margin:0}
+body{font:500 16px Fredoka,system-ui,sans-serif;background:#000;color:#f2f0ff;padding:14px;min-height:100dvh}
+.w{max-width:520px;margin:auto}h1{font-size:24px;margin:6px 0 14px}h2{font-size:20px;margin:10px 0}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mb{border:1px solid var(--line);border-radius:22px;padding:20px 10px;color:#fff;font:600 16px Fredoka,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 18px #0008;background:linear-gradient(135deg,#2a2060,#14123a)}
+.mb i{font-style:normal;font-size:38px}.mb:active{transform:scale(.97)}
+.mb.g{background:linear-gradient(135deg,#1c7a52,#0f3d2b)}.mb.o{background:linear-gradient(135deg,#a8501a,#4a2410)}.mb.p{background:linear-gradient(135deg,#a03a7a,#40163a)}.mb.b{background:linear-gradient(135deg,#1e5fd0,#10285a)}
+.back{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 16px;color:#fff;font:600 15px Fredoka,system-ui,sans-serif;cursor:pointer;margin-bottom:6px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.c small{color:var(--mu);display:block}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g2 b{font-size:22px;display:block;margin-top:4px}
+input{width:100%;background:#0c1030;border:1px solid var(--line);color:#fff;border-radius:12px;padding:12px;font:600 16px Fredoka,system-ui,sans-serif;margin-bottom:8px}
+.act{background:var(--vi);border:0;border-radius:12px;padding:11px 16px;color:#fff;font:600 15px Fredoka,system-ui,sans-serif;cursor:pointer}.act.r{background:#8f2a3a}
+.r1{display:flex;justify-content:space-between;align-items:center;gap:8px}.r1>div{min-width:0}
+.mb.x{background:linear-gradient(135deg,#a3202f,#470d14);flex-direction:row;justify-content:center;border-color:#7a1f2c}.warn{color:#ff5d73;font-size:14px;text-align:center;line-height:1.4}
+.v{display:none}.v.on{display:block}
+.mb.im{background-color:#000;background-size:cover;background-position:center;aspect-ratio:2.05;padding:0;position:relative;border:0;border-radius:24px;overflow:hidden;display:block;box-shadow:none}
+.mb.im.rs{aspect-ratio:4.6}
+.mb.im .lb{position:absolute;left:10px;top:10px;background:#000a;backdrop-filter:blur(4px);padding:4px 11px;border-radius:12px;font-size:13px;font-weight:600;text-align:left}
+</style></head><body><div class="w">
+<h1>⚙️ Admin panel</h1>
+<div id="lg" class="c"><input id="pw" type="password" placeholder="Admin parol"><button class="act" onclick="login()">🔑 Kirish</button></div>
+<div id="app" style="display:none">
+ <div class="v on" id="v_menu"><div class="menu">
+  <button class="mb im" style="background-image:url(a_stats.jpg)" onclick="show('stats')"><span class="lb">Statistika</span></button>
+  <button class="mb im" style="background-image:url(a_users.jpg)" onclick="show('users')"><span class="lb">Foydalanuvchilar</span></button>
+  <button class="mb im" style="background-image:url(a_give.jpg)" onclick="show('give')"><span class="lb">Balans berish</span></button>
+  <button class="mb im" style="background-image:url(a_promo.jpg)" onclick="show('promos')"><span class="lb">Promokodlar</span></button>
+  <button class="mb im" style="background-image:url(a_conts.jpg)" onclick="show('conts')"><span class="lb">Konkurslar</span></button>
+  <button class="mb im" style="background-image:url(a_game.jpg)" onclick="location.href='/'"><span class="lb">O'yinga qaytish</span></button>
+  <button class="mb" style="grid-column:span 2" onclick="show('subs')"><i>📢</i>Majburiy obuna</button>
+  <button class="mb" style="grid-column:span 2" onclick="show('ref')"><i>👥</i>Referal mukofoti</button>
+  <button class="mb" style="grid-column:span 2" onclick="show('ads')"><i>📣</i>Reklama</button>
+  <button class="mb im rs" id="rs" style="grid-column:span 2;background-image:url(a_reset.jpg)" onclick="resetAll()"><span class="lb">Reset</span></button>
+  <p class="warn" style="grid-column:span 2">⚠️ Bu reset tugmasi botdagi hamma foydalanuvchining balansini va reytingini tozalaydi (balans 10 000 ga qaytadi). Ortga qaytarib bo'lmaydi!</p></div></div>
+ <div class="v" id="v_stats"><button class="back" onclick="show('menu')">⬅️ Orqaga</button><h2>📊 Statistika</h2><div class="g2" id="st"></div></div>
+ <div class="v" id="v_users"><button class="back" onclick="show('menu')">⬅️ Orqaga</button><h2>👥 Foydalanuvchilar</h2>
+  <div style="display:flex;gap:8px"><input id="q" placeholder="🔍 ID yoki ism"><button class="act" style="height:46px" onclick="loadUsers()">Qidirish</button></div><div id="ul"></div></div>
+ <div class="v" id="v_give"><button class="back" onclick="show('menu')">⬅️ Orqaga</button><h2>💰 Balans berish</h2><div class="c">
+  <input id="gid" placeholder="Foydalanuvchi ID (masalan tg12345)"><input id="gam" type="number" placeholder="Miqdor (ayirish uchun minus)"><button class="act" onclick="give()">💰 Bajarish</button></div></div>
+ <div class="v" id="v_promos"><button class="back" onclick="show('menu')">⬅️ Orqaga</button><h2>🎟 Promokodlar</h2><div class="c">
+  <input id="pc" placeholder="Kod"><input id="pa" type="number" placeholder="Summa"><input id="pu" type="number" placeholder="Necha kishiga"><button class="act" onclick="addP()">➕ Yaratish</button></div><div id="pl"></div></div>
+ <div class="v" id="v_conts"><button class="back" onclick="show('menu')">⬅️ Orqaga</button><h2>🏆 Konkurslar</h2><div class="c">
+  <input id="kt" placeholder="Nomi"><input id="kp" type="number" placeholder="Sovrin"><button class="act" onclick="addK()">➕ Yaratish</button></div><div id="kl"></div></div>
+<div class="v" id="v_ref"><button class="back" onclick="show('menu')">⬅️ Orqaga</button><h2>👥 Referal mukofoti</h2><div class="c"><small style="color:var(--mu)">Do'st botga kirib bepul keysni ochsa, taklif qilganga beriladigan 💎 TON miqdori</small><input id="rw" type="number" inputmode="numeric" placeholder="Masalan 5000"><button class="act" onclick="saveRef()">💾 Saqlash</button></div></div>
+<div class="v" id="v_ads"><button class="back" onclick="show('menu')">⬅️ Orqaga</button><h2>📣 Reklama</h2><div class="c"><input id="at" placeholder="Sarlavha"><input id="ax" placeholder="Matn (qisqa, ixtiyoriy)"><input id="ab" placeholder="Tugma yozuvi (masalan: Ochish)"><input id="al" placeholder="Havola (https://t.me/...)"><input id="ai" placeholder="Rasm yoki GIF (ixtiyoriy)"><button class="act" onclick="addAd()">➕ Qo'shish</button><small style="color:var(--mu)">GIF qo'ysangiz banner harakatlanadi. Rasm uchun fayl nomini yozing (faylni public papkaga yuklang) yoki https:// havola bering. Ko'pi bilan 5 ta.</small></div><div id="adl"></div></div>
+<div class="v" id="v_subs"><button class="back" onclick="show('menu')">⬅️ Orqaga</button><h2>📢 Majburiy obuna</h2><div class="c"><input id="sc" placeholder="@kanal_username"><button class="act" onclick="addS()">➕ Qo'shish</button><small style="color:var(--mu)">Bot kanalda admin bo'lishi kerak. Obuna bo'lmaganlar stavka qila olmaydi.</small></div><div id="sl"></div></div>
+</div></div>
+<script>
+let pw=sessionStorage.pw||'';const $=i=>document.getElementById(i),n=v=>Math.floor(v).toLocaleString('ru');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand()}
+const api=(p,m='GET',b)=>fetch('/api/admin/'+p,{method:m,headers:{'content-type':'application/json','x-admin':pw,'x-init':tg?tg.initData:''},body:b?JSON.stringify(b):undefined}).then(async r=>{const j=await r.json();if(!r.ok)throw j.error;return j});
+async function login(){pw=$('pw').value||pw;try{await api('stats');sessionStorage.pw=pw;$('lg').style.display='none';$('app').style.display='block'}catch(e){alert(e)}}
+const L={stats:loadStats,users:loadUsers,promos:loadPromos,conts:loadConts,subs:loadSubs,ref:loadRef,ads:loadAds};
+function show(v){document.querySelectorAll('.v').forEach(x=>x.classList.toggle('on',x.id=='v_'+v));if(L[v])L[v]().catch(e=>alert(e))}
+async function loadStats(){const s=await api('stats');$('st').innerHTML=[['👥 Foydalanuvchilar',s.users],['💎 Jami balans',s.balance],['🎯 Stavkalar',s.bets],['📥 Jami stavka',s.wagered],['📤 To\'langan',s.paid],['🎟 Promokodlar',s.promos],['🏆 Konkurslar',s.contests]].map(x=>`<div class="c"><small>${x[0]}</small><b>${n(x[1])}</b></div>`).join('')}
+async function loadUsers(){const l=await api('users?q='+encodeURIComponent($('q').value));
+ $('ul').innerHTML=l.map(u=>`<div class="c r1"><div><b>${esc(u.name)}</b><small>${esc(u.id)} · 💎 ${n(u.balance)}</small></div><button class="act" onclick="$('gid').value='${esc(u.id)}';show('give')">💰</button></div>`).join('')}
+async function give(){try{const u=await api('give','POST',{id:$('gid').value,amount:$('gam').value});alert('✅ '+u.name+': 💎 '+n(u.balance))}catch(e){alert(e)}}
+async function loadPromos(){const l=await api('promos');$('pl').innerHTML=l.map(p=>`<div class="c r1"><div><b>${esc(p.code)}</b><small>💎 ${n(p.amount)} · ${p.used} ishlatilgan / ${p.left} qoldi</small></div><button class="act r" onclick="delP('${esc(p.code)}')">🗑</button></div>`).join('')}
+async function addP(){try{await api('promos','POST',{code:$('pc').value,amount:$('pa').value,uses:$('pu').value});loadPromos()}catch(e){alert(e)}}
+async function delP(c){await api('promos/'+c,'DELETE');loadPromos()}
+async function loadConts(){const l=await api('contests');$('kl').innerHTML=l.map(c=>`<div class="c r1"><div><b>${esc(c.title)}</b><small>💎 ${n(c.prize)} · ${c.players.length} kishi${c.done?' · 🏅 '+esc(c.winnerName):''}</small></div><div>${c.done?'':`<button class="act" onclick="draw('${c.id}')">🎲</button> `}<button class="act r" onclick="delK('${c.id}')">🗑</button></div></div>`).join('')}
+async function addK(){try{await api('contests','POST',{title:$('kt').value,prize:$('kp').value});loadConts()}catch(e){alert(e)}}
+async function draw(id){try{await api('contests/'+id+'/draw','POST');loadConts()}catch(e){alert(e)}}
+async function delK(id){await api('contests/'+id,'DELETE');loadConts()}
+let rsT=0;
+async function resetAll(){const b=$('rs');
+ if(!rsT){b.querySelector('.lb').textContent='❗ Tasdiqlash: yana bosing';rsT=setTimeout(()=>{rsT=0;b.querySelector('.lb').textContent='Reset'},5000);return}
+ clearTimeout(rsT);rsT=0;b.querySelector('.lb').textContent='Reset';
+ try{const r=await api('reset','POST');alert('✅ Reset bajarildi: '+r.users+' ta foydalanuvchi')}catch(e){alert(e)}}
+if(pw)$('pw').value=pw;if(pw||(tg&&tg.initData))login();
+async function loadSubs(){const l=await api('channels');$('sl').innerHTML=l.map(c=>`<div class="c r1"><div><b>${esc(c.title)}</b><small>${esc(c.id)}</small></div><button class="act r" onclick="delS('${esc(c.id.slice(1))}')">🗑</button></div>`).join('')||'<p style="color:var(--mu)">Hozircha kanal yo\'q</p>'}
+async function addS(){try{await api('channels','POST',{channel:$('sc').value});$('sc').value='';loadSubs()}catch(e){alert(e)}}
+async function delS(i){await api('channels/'+i,'DELETE');loadSubs()}
+async function loadRef(){const s=await api('settings');$('rw').value=s.refReward}
+async function saveRef(){try{await api('settings','POST',{refReward:$('rw').value});alert('Saqlandi ✅')}catch(e){alert(e)}}
+async function loadAds(){const l=await api('ads');$('adl').innerHTML=l.map(a=>`<div class="c r1"><div><b>${esc(a.title)}</b><small>${esc(a.link)} · bosilgan: ${a.clicks||0}</small></div><div><button class="act" onclick="togAd('${a.id}')">${a.on?'🟢':'⚪'}</button> <button class="act r" onclick="delAd('${a.id}')">🗑</button></div></div>`).join('')||'<p style="color:var(--mu)">Hozircha reklama yo\'q</p>'}
+async function addAd(){try{await api('ads','POST',{title:$('at').value,text:$('ax').value,btn:$('ab').value,link:$('al').value,img:$('ai').value});['at','ax','ab','al','ai'].forEach(i=>$(i).value='');loadAds()}catch(e){alert(e)}}
+async function togAd(i){await api('ads/'+i+'/toggle','POST',{});loadAds()}
+async function delAd(i){await api('ads/'+i,'DELETE');loadAds()}
+</script></body></html>
